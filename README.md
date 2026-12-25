@@ -84,7 +84,7 @@ area.
 | Name | Description |
 |------|-------------|
 | `WS_EXIT_SUCCESS`, `WS_EXIT_INVALID_ARG` (20), `WS_EXIT_IDENTIFY` (60) | Exit codes used by every driver |
-| `WS_UNIT_CELSIUS`, `WS_UNIT_PERCENTAGE`, `WS_UNIT_HPA`, `WS_UNIT_OHMS` | Canonical spellings of units |
+| `WS_UNIT_CELSIUS`, `WS_UNIT_PERCENTAGE`, `WS_UNIT_HPA`, `WS_UNIT_OHMS`, `WS_UNIT_MICROSIEMENS_PER_CM`, `WS_UNIT_MG_PER_L`, `WS_UNIT_DIMENSIONLESS` | Canonical spellings of units: `Celsius`, `percentage`, `hPa`, `Ohms`, `uS/cm`, `mg/L`, `dimensionless` |
 | `WS_CONFIG_PATH(name)` | The path `/etc/ws/sensors/<name>.json` |
 | `ws_location_filter_t` | `WS_LOCATION_ALL`, `WS_LOCATION_INTERNAL`, `WS_LOCATION_EXTERNAL` |
 

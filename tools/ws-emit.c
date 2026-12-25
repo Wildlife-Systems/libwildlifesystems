@@ -25,7 +25,8 @@
  * Each reading follows a -- separator:
  *   --sensor NAME     e.g. onboard_cpu                  (required)
  *   --measures NAME   e.g. temperature                  (required)
- *   --unit NAME       celsius, percentage, hPa, Ohms    (required)
+ *   --unit NAME       celsius, percentage, hPa, Ohms, uS/cm, mg/L,
+ *                     dimensionless                     (required)
  *   --value NUM       the reading        (required unless --error is given)
  *   --precision N     decimal places, default 3
  *   --location TOKEN  {{node}} or {{none}}; omit for an undeclared location

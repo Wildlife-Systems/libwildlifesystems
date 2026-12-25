@@ -46,6 +46,13 @@ typedef enum {
 #define WS_UNIT_PERCENTAGE "percentage"
 #define WS_UNIT_HPA        "hPa"
 #define WS_UNIT_OHMS       "Ohms"
+/* Electrical conductivity. ASCII "u" rather than the micro sign, so the
+   spelling is one byte sequence however a file or shell is encoded. */
+#define WS_UNIT_MICROSIEMENS_PER_CM "uS/cm"
+/* Mass concentration: salinity, total dissolved solids */
+#define WS_UNIT_MG_PER_L   "mg/L"
+/* A ratio with no unit, such as relative permittivity */
+#define WS_UNIT_DIMENSIONLESS "dimensionless"
 
 /*
  * Map a unit name to its canonical spelling.

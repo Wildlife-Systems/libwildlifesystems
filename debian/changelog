@@ -1,3 +1,16 @@
+libwildlifesystems (1.4.0) stable; urgency=medium
+
+  * Add WS_UNIT_MICROSIEMENS_PER_CM ("uS/cm"), WS_UNIT_MG_PER_L ("mg/L") and
+    WS_UNIT_DIMENSIONLESS ("dimensionless"), for the electrical
+    conductivity, salinity, total dissolved solids and relative permittivity
+    that sensor-sensecap-soil reports. ws_unit_canonical() knows them, so
+    ws-emit accepts them too. Conductivity is spelt with an ASCII "u" rather
+    than the micro sign, so that it is one byte sequence however a file or
+    shell is encoded. The tests pin the three spellings, and reject the micro
+    sign, other scales and other names for the same quantities
+
+ -- Ed Baker <ed@ebaker.me.uk>  Wed, 23 Dec 2026 12:00:00 +0000
+
 libwildlifesystems (1.3.0) stable; urgency=medium
 
   * Document the timestamp convention on ws_build_sensor_json_base: the time

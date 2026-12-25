@@ -33,7 +33,8 @@ static bool g_prototype_loaded = false;
 
 const char *ws_unit_canonical(const char *name) {
     static const char *const units[] = {
-        WS_UNIT_CELSIUS, WS_UNIT_PERCENTAGE, WS_UNIT_HPA, WS_UNIT_OHMS
+        WS_UNIT_CELSIUS, WS_UNIT_PERCENTAGE, WS_UNIT_HPA, WS_UNIT_OHMS,
+        WS_UNIT_MICROSIEMENS_PER_CM, WS_UNIT_MG_PER_L, WS_UNIT_DIMENSIONLESS
     };
     size_t i;
 

@@ -1313,6 +1313,17 @@ void test_unit_canonical_exact(void) {
     TEST_ASSERT_EQUAL_STRING(WS_UNIT_PERCENTAGE, ws_unit_canonical("percentage"));
     TEST_ASSERT_EQUAL_STRING(WS_UNIT_HPA,        ws_unit_canonical("hPa"));
     TEST_ASSERT_EQUAL_STRING(WS_UNIT_OHMS,       ws_unit_canonical("Ohms"));
+    TEST_ASSERT_EQUAL_STRING(WS_UNIT_MICROSIEMENS_PER_CM, ws_unit_canonical("uS/cm"));
+    TEST_ASSERT_EQUAL_STRING(WS_UNIT_MG_PER_L,   ws_unit_canonical("mg/L"));
+    TEST_ASSERT_EQUAL_STRING(WS_UNIT_DIMENSIONLESS, ws_unit_canonical("dimensionless"));
+}
+
+/* The spellings are what downstream sees, so they are pinned here: a change to
+   one would split every Datastream that uses it. */
+void test_unit_spellings(void) {
+    TEST_ASSERT_EQUAL_STRING("uS/cm",         WS_UNIT_MICROSIEMENS_PER_CM);
+    TEST_ASSERT_EQUAL_STRING("mg/L",          WS_UNIT_MG_PER_L);
+    TEST_ASSERT_EQUAL_STRING("dimensionless", WS_UNIT_DIMENSIONLESS);
 }
 
 /* A shell caller should not have to match our capitalisation. */
@@ -1322,6 +1333,9 @@ void test_unit_canonical_ignores_case(void) {
     TEST_ASSERT_EQUAL_STRING(WS_UNIT_PERCENTAGE, ws_unit_canonical("PERCENTAGE"));
     TEST_ASSERT_EQUAL_STRING(WS_UNIT_HPA,        ws_unit_canonical("hpa"));
     TEST_ASSERT_EQUAL_STRING(WS_UNIT_OHMS,       ws_unit_canonical("ohms"));
+    TEST_ASSERT_EQUAL_STRING(WS_UNIT_MICROSIEMENS_PER_CM, ws_unit_canonical("US/CM"));
+    TEST_ASSERT_EQUAL_STRING(WS_UNIT_MG_PER_L,   ws_unit_canonical("mg/l"));
+    TEST_ASSERT_EQUAL_STRING(WS_UNIT_DIMENSIONLESS, ws_unit_canonical("Dimensionless"));
 }
 
 /* The spellings that actually shipped wrong in this project, and near misses. */
@@ -1331,6 +1345,15 @@ void test_unit_canonical_rejects_misspellings(void) {
     TEST_ASSERT_NULL(ws_unit_canonical("C"));
     TEST_ASSERT_NULL(ws_unit_canonical("degrees"));
     TEST_ASSERT_NULL(ws_unit_canonical("ohm"));
+    /* Other ways of writing the new units, each of which would be a second
+       Datastream: the micro sign, other scales, other names */
+    TEST_ASSERT_NULL(ws_unit_canonical("\xc2\xb5S/cm"));
+    TEST_ASSERT_NULL(ws_unit_canonical("mS/cm"));
+    TEST_ASSERT_NULL(ws_unit_canonical("uS"));
+    TEST_ASSERT_NULL(ws_unit_canonical("ppm"));
+    TEST_ASSERT_NULL(ws_unit_canonical("mg/kg"));
+    TEST_ASSERT_NULL(ws_unit_canonical("unitless"));
+    TEST_ASSERT_NULL(ws_unit_canonical("1"));
     TEST_ASSERT_NULL(ws_unit_canonical(""));
     TEST_ASSERT_NULL(ws_unit_canonical(NULL));
 }
@@ -2192,6 +2215,7 @@ int main(void) {
 
     /* Unit canonicalisation tests */
     RUN_TEST(test_unit_canonical_exact);
+    RUN_TEST(test_unit_spellings);
     RUN_TEST(test_unit_canonical_ignores_case);
     RUN_TEST(test_unit_canonical_rejects_misspellings);
 
